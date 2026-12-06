@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(bondpx LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+# Determinism: no fast-math, no FMA contraction, no host-specific instruction sets.
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -ffp-contract=off")
+set(CMAKE_CXX_FLAGS_RELEASE "-O2")
+find_package(Threads REQUIRED)
+
+add_executable(bondpx src/main.cpp)
+target_link_libraries(bondpx Threads::Threads)
+add_executable(bond_tests tests/test_main.cpp)
+target_link_libraries(bond_tests Threads::Threads)
+add_executable(bond_bench bench/bench.cpp)
+target_link_libraries(bond_bench Threads::Threads)
+
+enable_testing()
+add_test(NAME unit COMMAND bond_tests)
