@@ -19,12 +19,6 @@ Docker alternative (pinned `gcc:14.2.0-bookworm`, zero runtime network calls):
 make docker
 ```
 
-## Live Web Terminal (Vercel)
-
-Import this repository directly into **Vercel** (zero build configuration required):
-- Static web UI: `public/index.html` (live CSV workbench, interactive SVG zero/par curves, KRD ladder, parallel stress scenarios, elasticity regression, sortable valuation table, CSV/JSON export).
-- Serverless execution: `api/analyze.mjs` invokes the prebuilt static Linux x86_64 C++20 binary (`api/bin/bondpx`) on each request.
-
 Other CLI commands:
 
 ```bash

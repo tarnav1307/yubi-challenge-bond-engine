@@ -1,9 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/*.mjs": {
-      "includeFiles": "{api/bin/bondpx,data/*.csv}",
-      "maxDuration": 10
-    }
-  }
-}
