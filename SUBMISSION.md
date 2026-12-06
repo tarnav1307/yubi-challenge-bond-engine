@@ -51,12 +51,12 @@ Environment: 24 hardware threads (Windows x64), Clang 19.1.7 (`zig c++`), `-std=
 | Throughput (1 thread / 8 threads) | 661,878 / 3,785,692 bonds/s (5.72×) |
 
 ## 7. Trade-Off Analysis & Scalability Limits
-`double` + SoA vectors trade decimal representation overhead for cache locality and 3.78M bonds/s throughput. At 10× scale (2M bonds), schedule generation (`~7 s`) dominates pricing (`~0.53 s` at 8 threads). Remediation: arena-backed flat cash-flow slabs (1 allocation/batch), chunked mmap CSV streaming, and SIMD across fixed maturities.
+`double` + SoA vectors trade decimal overhead for cache locality and 3.78M bonds/s throughput. At 10× scale (2M bonds), schedule generation (`~7 s`) dominates pricing (`~0.53 s`, 8 threads). Remediation: arena-backed cash-flow slabs (1 allocation/batch), mmap CSV streaming, and SIMD across fixed maturities.
 
 ## 8. AI Assistance Audit Log (Mandatory)
 Tools: Claude (Anthropic) and Gemini (Google) assisted with architecture, C++20 code, optimization, and tests.
 
-Flaws diagnosed and fixed:
-1. **Short-end G-spread NaN/Inf:** `par_rate` rounded `tenor * freq` to `0` under 1y (`TBILL-2027-03`, `NEARMAT`), giving `sum_df = 0` (`+inf`/`null`). Fix: simple-rate fallback `(1/df - 1)/t` when `tenor * freq < 1` and linear par interpolation.
-2. **Cubic spline stall:** 12 damped fixed-point sweeps stalled at `1.08e-6` PV residual on 15y pillars. Fix: Gauss-Seidel secant refinement (`< 1e-11`).
+Flaws fixed:
+1. **Short-end G-spread:** `par_rate` rounded `tenor * freq` to `0` under 1y (`TBILL-2027-03`, `NEARMAT`), giving `sum_df = 0` (`+inf`/`null`). Fix: simple-rate fallback `(1/df - 1)/t` when `tenor * freq < 1` plus linear par interpolation.
+2. **Cubic spline stall:** 12 damped sweeps stalled at `1.08e-6` PV residual on 15y pillars. Fix: Gauss-Seidel secant refinement (`< 1e-11`).
 3. **Portability & leak:** Replaced `<unistd.h>`, `system("mkdir -p")`, `std::jthread`, and `new Curve` leak with cross-platform `isatty`, `std::filesystem`, `std::thread` join guard, and `std::optional<Curve>`.
