@@ -1,9 +1,9 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 
-**Candidate Name:** [Full Name]
-**Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [URL]
-**Target Commit Hash:** [SHA]
+**Candidate Name:** Arnav Tripathi
+**Institution & Roll Identifier:** VIT Bhopal University | 23BAI10763
+**GitHub Repository Link:** https://github.com/tarnav1307/yubi-challenge-bond-engine
+**Target Commit Hash:** 61c25e2047912de66d9ccc90c332678777802840
 
 ## 1. Problem Definition
 Build a deterministic, high-throughput bond pricing engine (`bondpx`) ingesting market curves, holiday calendars, and complex term sheets to compute clean/dirty prices, accrued interest, YTM, YTW/YTP, duration, convexity, DV01, curve value, z-spread, g-spread, key-rate durations, stress scenarios, and demand elasticity.
